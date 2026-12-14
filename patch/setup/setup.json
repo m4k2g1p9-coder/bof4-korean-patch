@@ -1,0 +1,71 @@
+{
+    "title":  "브레스 오브 파이어 IV 한글패치",
+    "note":  "게임이 설치된 폴더(4249150_Launcher.ini 가 든 폴더)를 확인하고 [설치]를 누르세요.",
+    "games":  [
+                  {
+                      "name":  "Breath of Fire IV",
+                      "detect":  [
+                                     "4249150_Launcher.ini"
+                                 ],
+                      "steamAppId":  "4249150",
+                      "steamDirs":  [
+                                        "Breath of Fire IV"
+                                    ],
+                      "process":  [
+                                      "BOF4",
+                                      "4249150_Launcher"
+                                  ],
+                      "actions":  [
+                                      {
+                                          "id":  "install",
+                                          "label":  "설치",
+                                          "run":  "patch.ps1",
+                                          "args":  [
+                                                       "-Mode",
+                                                       "Install",
+                                                       "-GameRoot",
+                                                       "{dir}"
+                                                   ],
+                                          "done":  "설치를 마쳤습니다."
+                                      },
+                                      {
+                                          "id":  "upgrade",
+                                          "label":  "기존 패치 업데이트",
+                                          "run":  "patch.ps1",
+                                          "args":  [
+                                                       "-Mode",
+                                                       "Upgrade",
+                                                       "-GameRoot",
+                                                       "{dir}"
+                                                   ],
+                                          "done":  "이전 버전의 패치를 새 버전으로 갱신했습니다."
+                                      },
+                                      {
+                                          "id":  "restore",
+                                          "label":  "원상복구",
+                                          "run":  "patch.ps1",
+                                          "args":  [
+                                                       "-Mode",
+                                                       "Restore",
+                                                       "-GameRoot",
+                                                       "{dir}"
+                                                   ],
+                                          "confirm":  "한글패치를 지우고 원본으로 되돌릴까요?",
+                                          "done":  "원본으로 되돌렸습니다."
+                                      },
+                                      {
+                                          "id":  "check",
+                                          "label":  "상태 확인",
+                                          "run":  "patch.ps1",
+                                          "args":  [
+                                                       "-Mode",
+                                                       "Check",
+                                                       "-GameRoot",
+                                                       "{dir}"
+                                                   ],
+                                          "done":  "상태 확인을 마쳤습니다. 아래 기록을 보세요."
+                                      }
+                                  ]
+                  }
+              ]
+}
