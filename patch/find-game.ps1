@@ -30,7 +30,7 @@ function Resolve-Bof4Game([string]$RequestedRoot) {
     $libraries = @(
         foreach ($root in ($roots | Where-Object { $_ } | Sort-Object -Unique)) {
             $root
-            $index = Join-Path $root 'steamapps\libraryfolders.vdf'
+            $index = [IO.Path]::Combine($root, 'steamapps\libraryfolders.vdf')
             if (![IO.File]::Exists($index)) { continue }
             foreach ($match in [regex]::Matches([IO.File]::ReadAllText($index), '(?im)^\s*"(?:path|[0-9]+)"\s+"([^"]+)"\s*$')) {
                 $match.Groups[1].Value.Replace('\\','\')
@@ -39,13 +39,13 @@ function Resolve-Bof4Game([string]$RequestedRoot) {
     )
     $matchesFound = @(
         foreach ($library in ($libraries | Sort-Object -Unique)) {
-            $apps = Join-Path $library 'steamapps'
-            $acf = Join-Path $apps 'appmanifest_4249150.acf'
+            $apps = [IO.Path]::Combine($library, 'steamapps')
+            $acf = [IO.Path]::Combine($apps, 'appmanifest_4249150.acf')
             if (![IO.File]::Exists($acf)) { continue }
             $install = [regex]::Match([IO.File]::ReadAllText($acf), '(?im)^\s*"installdir"\s+"([^"\\/:]+)"\s*$')
             if (!$install.Success) { continue }
-            $candidate = Join-Path (Join-Path $apps 'common') $install.Groups[1].Value
-            if ([IO.File]::Exists((Join-Path $candidate '4249150_Launcher.ini'))) {
+            $candidate = Join-Path ([IO.Path]::Combine($apps, 'common')) $install.Groups[1].Value
+            if ([IO.File]::Exists(([IO.Path]::Combine($candidate, '4249150_Launcher.ini')))) {
                 (Get-Item -LiteralPath $candidate).FullName
             }
         }
