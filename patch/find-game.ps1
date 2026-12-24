@@ -1,4 +1,18 @@
-﻿function Resolve-Bof4Game([string]$RequestedRoot) {
+﻿function Read-Bof4Folder {
+    Add-Type -AssemblyName System.Windows.Forms
+    $dialog = New-Object Windows.Forms.FolderBrowserDialog
+    $dialog.Description = '게임이 설치된 폴더(japanese 폴더가 든 폴더)를 고르세요.'
+    $dialog.ShowNewFolderButton = $false
+    try {
+        while ($dialog.ShowDialog() -eq 'OK') {
+            if ([IO.Directory]::Exists([IO.Path]::Combine($dialog.SelectedPath, 'japanese\DAT'))) { return $dialog.SelectedPath }
+            if ([Windows.Forms.MessageBox]::Show('이 폴더에는 japanese\DAT 폴더가 없습니다. 다시 고르시겠습니까?', '브레스 오브 파이어 IV 한글패치', 'RetryCancel', 'Warning') -ne 'Retry') { break }
+        }
+    } finally { $dialog.Dispose() }
+    return $null
+}
+
+function Resolve-Bof4Game([string]$RequestedRoot) {
     if ($RequestedRoot) {
         return (Get-Item -LiteralPath $RequestedRoot -ErrorAction Stop).FullName
     }
@@ -38,5 +52,8 @@
     )
     $unique = @($matchesFound | Sort-Object -Unique)
     if ($unique.Count -eq 1) { return $unique[0] }
-    throw 'Open Steam > Breath of Fire IV > Manage > Browse local files. Drag that game folder onto the patch CMD file.'
+    # Steam에서 하나로 정해지지 않으면 폴더를 직접 고르게 한다.
+    $picked = Read-Bof4Folder
+    if ($picked) { return $picked }
+    throw '게임 폴더를 고르지 않았습니다. japanese 폴더가 든 게임 폴더를 이 CMD 파일 위에 끌어다 놓아도 됩니다.'
 }

@@ -58,7 +58,9 @@ if ($Mode -eq 'Upgrade' -and ![IO.File]::Exists((Join-Path $backup 'START.DAT'))
 $selective = $Mode -eq 'Upgrade' -or $Mode -eq 'CheckUpgrade'
 $checking = $Mode -eq 'Check' -or $Mode -eq 'CheckUpgrade'
 $installing = $Mode -eq 'Install' -or $Mode -eq 'Upgrade'
-if (!(Test-Path -LiteralPath $launcher -PathType Leaf)) { throw 'Select the Steam game folder containing 4249150_Launcher.ini.' }
+if (!(Test-Path -LiteralPath $data -PathType Container)) { throw '게임 폴더가 아닙니다. japanese\DAT 폴더가 들어 있는 게임 설치 폴더를 선택해 주세요.' }
+# The launcher INI exists only in the Steam edition. Without it, only the language setting step is skipped.
+$hasLauncher = Test-Path -LiteralPath $launcher -PathType Leaf
 if (!$checking) {
     $rootPrefix = $root.TrimEnd('\') + '\'
     foreach ($process in (Get-Process -Name 'BOF4','4249150_Launcher' -ErrorAction SilentlyContinue)) {
@@ -94,7 +96,7 @@ try {
         $current[$name] = $hash
     }
     $before = '(unchanged)'
-    if (!$selective) {
+    if (!$selective -and $hasLauncher) {
         $iniBytes = [IO.File]::ReadAllBytes($launcher)
         $hashAlgorithm = [Security.Cryptography.SHA256]::Create()
         try { $launcherHash = [BitConverter]::ToString($hashAlgorithm.ComputeHash($iniBytes)).Replace('-','').ToLowerInvariant() } finally { $hashAlgorithm.Dispose() }
@@ -105,7 +107,8 @@ try {
     }
     if ($checking) {
         $installed = @($records | Where-Object { $current[$_.file] -eq $_.korean }).Count
-        Write-Output "Steam build $($manifest.build), Korean archives $installed/$($current.Count), launcher language $before"
+        if ($hasLauncher) { Write-Output "Steam build $($manifest.build), Korean archives $installed/$($current.Count), launcher language $before" }
+        else { Write-Output "Patch build $($manifest.build), Korean archives $installed/$($current.Count), no Steam launcher file (language setting not checked)" }
         return
     }
     $temp = Join-Path $root ('.bof4-ko-' + [Guid]::NewGuid().ToString('N'))
@@ -142,7 +145,7 @@ try {
         $commit.Add(@{target=$dest; staged=$stage; before=$current[$name]; after=$expected})
     }
     $language = $before
-    if ($Mode -eq 'Install') {
+    if ($Mode -eq 'Install' -and $hasLauncher) {
         if (!(Test-Path -LiteralPath $setting)) { [IO.File]::WriteAllText($setting, $before, [Text.Encoding]::ASCII) }
         $language = 'japanese'
     } elseif ($Mode -eq 'Restore' -and $before -ieq 'japanese' -and (Test-Path -LiteralPath $setting)) {
@@ -164,6 +167,7 @@ try {
     }
     foreach ($op in $undo) { $clean.Add($op.previous) }
     Write-Output "$Mode complete. $($current.Count) game archives verified."
+    if ($installing -and !$hasLauncher) { Write-Output '런처 설정 파일(4249150_Launcher.ini)이 없어 언어 설정은 건너뛰었습니다. 게임 언어를 일본어로 직접 바꿔 주세요.' }
 } catch {
     for ($i = $undo.Count - 1; $i -ge 0; $i--) {
         $op = $undo[$i]

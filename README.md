@@ -2,9 +2,11 @@
 
 Windows용 Steam 일본어판 **Breath of Fire IV**에 한국어 대사, 메뉴, 적 이름과 한글 타이틀을 적용하는 비공식 패치입니다. v1.0.0에는 안티그래비티에서 작업한 **「브레스 오브 파이어 IV — 변하지 않는 것」** 타이틀을 담았습니다.
 
-**[한글패치 ZIP 다운로드](https://github.com/m4k2g1p9-coder/bof4-korean-patch/releases/download/v1.10/BOF4-Korean-Patch-v1.10.zip)** · [릴리스 및 검증 정보](https://github.com/m4k2g1p9-coder/bof4-korean-patch/releases/tag/v1.10)
+**[한글패치 ZIP 다운로드](https://github.com/m4k2g1p9-coder/bof4-korean-patch/releases/download/v1.11/BOF4-Korean-Patch-v1.11.zip)** · [릴리스 및 검증 정보](https://github.com/m4k2g1p9-coder/bof4-korean-patch/releases/tag/v1.11)
 
 압축을 푼 배포 파일과 설치 스크립트는 저장소의 [patch 폴더](patch/)에서도 확인할 수 있습니다.
+
+v1.11에서는 GOG 등 Steam이 아닌 판에서 폴더를 직접 골라도 Steam 전용 런처 파일(`4249150_Launcher.ini`)이 없다는 이유로 설치가 막히던 문제를 고쳤습니다. 게임 파일이 Steam 일본어판과 같을 때만 설치되며, Steam이 아닌 판에서는 실제로 확인하지 못했습니다. 번역은 v1.10과 같습니다.
 
 v1.10에서는 게임 폴더를 확인하고 직접 고를 수 있는 설치 창을 넣었습니다. 설치 창은 레지스트리를 읽거나 쓰지 않습니다. 번역과 패치 데이터는 이전 판(v1.0.0)과 같아서, 이전 판을 설치했다면 다시 설치하지 않아도 됩니다.
 

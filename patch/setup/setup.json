@@ -1,11 +1,11 @@
 {
     "title":  "브레스 오브 파이어 IV 한글패치",
-    "note":  "게임이 설치된 폴더(4249150_Launcher.ini 가 든 폴더)를 확인하고 [설치]를 누르세요.",
+    "note":  "게임이 설치된 폴더(japanese 폴더가 든 폴더)를 확인하고 [설치]를 누르세요.",
     "games":  [
                   {
                       "name":  "Breath of Fire IV",
                       "detect":  [
-                                     "4249150_Launcher.ini"
+                                     "japanese\\DAT"
                                  ],
                       "steamAppId":  "4249150",
                       "steamDirs":  [
